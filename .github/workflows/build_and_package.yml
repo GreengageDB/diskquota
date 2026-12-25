@@ -27,6 +27,9 @@ jobs:
           - target_os: ubuntu
             target_os_version: '22.04'
             gp_version: 7
+          - target_os: ubuntu
+            target_os_version: '24.04'
+            gp_version: 7
     runs-on: ubuntu-24.04
     env:
       GGDB_IMAGE:   ghcr.io/greengagedb/greengage/ggdb${{ matrix.gp_version}}_${{ matrix.target_os}}${{ matrix.target_os_version != '22.04' && matrix.target_os_version || '' }}:latest
@@ -53,8 +56,8 @@ jobs:
           name: ${{ env.DEB_PACKAGES }}
           path: ${{ env.DEB_PACKAGES }}
 
-      - name: Test install deb-packages in Docker 
-        uses: greengagedb/greengage-ci/.github/actions/tests/install/deb@v45
+      - name: Test install deb-packages in Docker
+        uses: greengagedb/greengage-ci/.github/actions/tests/install/deb@v65
         with:
           test_docker: ${{ matrix.target_os}}:${{ matrix.target_os_version }}
           artifact_name: ${{ env.DEB_PACKAGES }}
